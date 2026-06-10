@@ -5,23 +5,23 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\InteresController;
 use App\Http\Controllers\UserController;
-
+use App\Http\Controllers\DashboardController;
 
 
 Route::get('/', function () {
     return view('welcome');
 });
-
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
+    
+    // <-- 3. Ruta del dashboard movida aquí adentro
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard'); 
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::resource('personas', PersonaController::class);
     Route::resource('intereses', InteresController::class);
     Route::get('/usuarios', [UserController::class, 'index'])->name('usuarios.index');
-
 
 });
 
